@@ -1,0 +1,61 @@
+{
+  "project_name": "mms-grt-female-news",
+  "push_to_hub": false,
+  "hub_model_id": "your-hf-username/mms-tts-grt-female-news",
+  "overwrite_output_dir": true,
+  "output_dir": "/home/ubuntu/tts-model-finetuning/runs/mms-grt-female-news",
+
+  "model_name_or_path": "/home/ubuntu/tts-model-finetuning/models/mms-grt-train",
+
+  "dataset_name": "um79682/garo-news-female",
+  "audio_column_name": "audio",
+  "text_column_name": "text",
+  "train_split_name": "train",
+  "eval_split_name": "test",
+  "speaker_id_column_name": null,
+  "override_speaker_embeddings": false,
+  "filter_on_speaker_id": null,
+
+  "full_generation_sample_text": "Khoborangko poraitenggipa BG Sangma.",
+
+  "max_duration_in_seconds": 15.0,
+  "min_duration_in_seconds": 1.5,
+  "max_tokens_length": 500,
+
+  "preprocessing_num_workers": 2,
+
+  "do_train": true,
+  "num_train_epochs": 200,
+  "gradient_accumulation_steps": 1,
+  "gradient_checkpointing": false,
+  "per_device_train_batch_size": 16,
+  "learning_rate": 2e-5,
+  "adam_beta1": 0.8,
+  "adam_beta2": 0.99,
+  "warmup_ratio": 0.01,
+  "group_by_length": false,
+
+  "do_eval": true,
+  "eval_steps": 50,
+  "per_device_eval_batch_size": 4,
+  "max_eval_samples": 25,
+
+  "do_step_schedule_per_epoch": true,
+  "lr_decay": 0.999875,
+
+  "weight_disc": 3,
+  "weight_fmaps": 1,
+  "weight_gen": 1,
+  "weight_kl": 1.5,
+  "weight_duration": 1,
+  "weight_mel": 35,
+
+  "fp16": true,
+  "seed": 456,
+  "dataloader_num_workers": 1,
+
+  "logging_steps": 10,
+  "save_steps": 200,
+  "save_total_limit": 3,
+  "report_to": "none"
+}
